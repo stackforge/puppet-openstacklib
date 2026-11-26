@@ -2,9 +2,12 @@ require 'spec_helper'
 
 describe 'openstacklib::db::mysql::host_access' do
   let :pre_condition do
-    "include mysql::server\n" +
-    "openstacklib::db::mysql { 'nova':\n" +
-    "  password_hash => 'AA1420F182E88B9E5F874F6FBE7459291E8F4601'}"
+    <<-eos
+    include mysql::server
+    openstacklib::db::mysql { 'nova':
+      password => 'fooboozoo_default_password'
+    }
+eos
   end
 
   shared_examples 'openstacklib::db::mysql::host_access examples' do
@@ -14,7 +17,7 @@ describe 'openstacklib::db::mysql::host_access' do
       let :params do
         {
           :user          => 'foobar',
-          :password_hash => 'AA1420F182E88B9E5F874F6FBE7459291E8F4601',
+          :password_hash => '*3DDF34A86854A312A8E2C65B506E21C91800D206',
           :database      => 'nova',
           :privileges    => 'ALL'
         }
@@ -40,7 +43,7 @@ describe 'openstacklib::db::mysql::host_access' do
         {
           :user          => 'foobar',
           :plugin        => 'mysql_native_password',
-          :password_hash => 'AA1420F182E88B9E5F874F6FBE7459291E8F4601',
+          :password_hash => '*3DDF34A86854A312A8E2C65B506E21C91800D206',
           :database      => 'nova',
           :privileges    => 'ALL'
         }
@@ -65,7 +68,7 @@ describe 'openstacklib::db::mysql::host_access' do
       let :params do
         {
           :user          => 'foobar',
-          :password_hash => 'AA1420F182E88B9E5F874F6FBE7459291E8F4601',
+          :password_hash => '*3DDF34A86854A312A8E2C65B506E21C91800D206',
           :database      => 'nova',
           :privileges    => 'ALL',
           :create_user   => false,
@@ -87,7 +90,7 @@ describe 'openstacklib::db::mysql::host_access' do
       let :params do
         {
           :user          => 'foobar',
-          :password_hash => 'AA1420F182E88B9E5F874F6FBE7459291E8F4601',
+          :password_hash => '*3DDF34A86854A312A8E2C65B506E21C91800D206',
           :database      => 'nova',
           :privileges    => 'ALL',
           :create_grant  => false,
@@ -108,7 +111,7 @@ describe 'openstacklib::db::mysql::host_access' do
       let :params do
         {
           :user          => 'foobar',
-          :password_hash => 'AA1420F182E88B9E5F874F6FBE7459291E8F4601',
+          :password_hash => '*3DDF34A86854A312A8E2C65B506E21C91800D20',
           :database      => 'nova',
           :privileges    => 'ALL',
           :create_user   => false,

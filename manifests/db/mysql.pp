@@ -54,12 +54,6 @@
 #    The TLS options that the user will have
 #    Defaults to ['NONE']
 #
-# DEPRECATED PARAMETERS
-#
-#  [*password_hash*]
-#    Password hash to use for the database user for this service;
-#    string; optional; default to undef
-#
 define openstacklib::db::mysql (
   Optional[String[1]] $password                       = undef,
   Optional[String[1]] $plugin                         = undef,
@@ -73,21 +67,9 @@ define openstacklib::db::mysql (
   Boolean $create_user                                = true,
   Boolean $create_grant                               = true,
   Variant[String[1], Array[String[1]]] $tls_options   = ['NONE'],
-  # DEPRECATED PARAMETER
-  Optional[String[1]] $password_hash                  = undef,
 ) {
   include mysql::server
   include mysql::client
-
-  if $password_hash != undef {
-    warning("The password_hash parameter was deprecated and will be removed \
-in a future release. Use password instead")
-    $password_hash_real = $password_hash
-  } elsif $password != undef {
-    $password_hash_real = mysql::password($password)
-  } else {
-    fail('password should be set')
-  }
 
   mysql_database { $dbname:
     ensure  => present,
@@ -105,7 +87,7 @@ in a future release. Use password instead")
     openstacklib::db::mysql::host_access { $real_allowed_hosts:
       user          => $user,
       plugin        => $plugin,
-      password_hash => $password_hash_real,
+      password_hash => mysql::password($password),
       database      => $dbname,
       privileges    => $privileges,
       create_user   => $create_user,
