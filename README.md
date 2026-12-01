@@ -65,7 +65,7 @@ For example, in heat::db::mysql you might declare:
 
 ```
 ::openstacklib::db::mysql { 'heat':
-    password_hash => mysql::password($password),
+    password      => $password,
     dbname        => $dbname,
     user          => $user,
     host          => $host,
@@ -81,7 +81,7 @@ set up. For example, in keystone::db::mysql you would have:
 
 ```
 ::openstacklib::db::mysql { 'keystone':
-    password_hash => mysql::password($password),
+    password      => $password,
     dbname        => $dbname,
     user          => $user,
     host          => $host,
@@ -95,8 +95,8 @@ set up. For example, in keystone::db::mysql you would have:
 
 ** Parameters for openstacklib::db::mysql: **
 
-#####`password_hash`
-Password hash to use for the database user for this service;
+#####`password`
+Password to use for the database user for this service;
 string; required
 
 #####`dbname`
@@ -129,8 +129,8 @@ string or array of strings; optional; default to 'ALL'
 
 #### Defined type: openstacklib::service_validation
 
-The service_validation resource is a library resource that can be used by nova, cinder,
-ceilometer, etc., to validate that a resource is actually up and running.
+The service_validation resource is a library resource that can be used by nova,
+cinder, etc., to validate that a resource is actually up and running.
 
 For example, in nova::api you might declare:
 
