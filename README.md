@@ -1,5 +1,5 @@
-openstacklib
-============
+puppet-openstacklib
+===================
 
 ![Repository tags](https://governance.openstack.org/tc/badges/puppet-openstacklib.svg)
 
